@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add book</title>
+</head>
+<body>
+<form action="/update" method="post" th:object="${book}">
+    Book ID: <input type="text" th:field="*{bookId}"><br>
+    <div th:errors="*{bookId}" style="color:red"></div>
+    Book title: <input type="text" th:field="*{title}"><br>
+    <div th:errors="*{title}" style="color:red"></div>
+    Book author:
+    <select id="pubId" name="pubId">
+        <option th:each="p : ${publishers}"
+                th:value="${p.pubId}"
+                th:text="${p.pubName}"></option>
+        </select>
+    Book publisher:
+    <select id="authId" name="authId">
+        <option th:each="a : ${authors}"
+        th:value="${a.auId}"
+        th:text="${a.auName}"></option>
+        </select>
+    Note:
+    <textarea cols="50" rows="10" th:field="*{notes}"></textarea>
+    <div th:errors="*{notes}" style="color:red"></div>
+    <button type="reset">Clear</button>
+    <button type="submit" formaction="/remove">Remove</button>
+    <button type="submit">Update</button>
+    <br><a href="/home">Close</a>
+</form>
+</body>
+</html>

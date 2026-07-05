@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form action="/login" method=post>
+    <form action="/login" method="post">
+        Username
+        <input type="text" name="username">
+
+        Password
+        <input type="password" name="password">
+
+        <button type="reset">Clear</button>
+        <button type="submit">Login</button>
+
+        <div th:if="${error}" th:text="${error}"></div>
+    </form>
+</form>
+</body>
+</html>

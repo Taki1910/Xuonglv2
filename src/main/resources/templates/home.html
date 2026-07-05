@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form action="/home" method="get">
+<!--    Search by <select th:object="List">-->
+<!--    <option th:selected="${selected}" th:text="${name}"></option>-->
+    Enter keyword <input type="text" name="keyword">
+    <button type="submit">Submit</button>
+</form>
+<table>
+    <thead>
+    <tr>
+        <th>Book ID</th>
+        <th>Book Title</th>
+        <th>Publisher</th>
+        <th>Authors</th>
+        <th>Note</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="b : ${book}">
+        <td th:text = "${b.bookId}"></td>
+        <td th:text = "${b.title}"></td>
+        <td th:text = "${b.pub.pubName}"></td>
+        <td th:text = "${b.au.auName}"></td>
+        <td th:text = "${b.notes}"></td>
+        <td><a th:href="@{|/detail?id=${b.bookId}|}">Detail</a></td>
+    </tr>
+    </tbody>
+
+
+</table>
+<button><a href="/add">New</a></button>
+Welcome: <span th:text = "${session.user.userName}"></span>
+</body>
+</html>
